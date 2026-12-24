@@ -38,6 +38,10 @@ h1 em{font-style:normal;background:linear-gradient(92deg,var(--gold),var(--amber
 .btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
 .btn{display:inline-block;padding:15px 28px;border-radius:999px;font-weight:900;text-decoration:none;border:1px solid rgba(255,255,255,.4);color:#fff;background:rgba(18,13,51,.55);backdrop-filter:blur(6px);transition:transform .18s,box-shadow .18s}
 .btn.primary{background:linear-gradient(90deg,var(--amber),var(--red));border:0;box-shadow:0 12px 34px rgba(255,70,87,.45)}
+.btn.theme{border-color:var(--gold);color:var(--gold)}
+.btn.theme:hover{box-shadow:0 12px 34px rgba(255,215,94,.28)}
+.theme-note{color:var(--mut);font-size:.9rem;margin-top:14px}
+.theme-note a{color:var(--gold)}
 .btn:hover{transform:translateY(-2px)}
 .stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:52px}
 .stats div b{font-size:1.9rem;display:block;line-height:1;color:var(--gold)}
@@ -147,6 +151,14 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
 @media(max-width:880px){.team-intro{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.area-card:hover,.team-point:hover{transform:none}}
 
+
+/* microsons de interface */
+.sound-toggle{border:1px solid rgba(255,215,94,.65);background:rgba(8,6,26,.58);color:var(--gold);border-radius:999px;padding:8px 13px;font:inherit;font-size:.88rem;font-weight:900;cursor:pointer;white-space:nowrap;transition:transform .18s,border-color .18s,color .18s,opacity .18s}
+.sound-toggle:hover{transform:translateY(-1px);border-color:var(--gold)}
+.sound-toggle[aria-pressed="false"]{color:var(--mut);border-color:var(--line);opacity:.78}
+.sound-toggle:focus-visible,.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media(max-width:560px){.nav{padding:10px 14px;gap:9px}.nav span{display:none}.nav nav{gap:8px}.nav .cta{padding:8px 12px}.sound-toggle{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.sound-toggle:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -156,6 +168,7 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
   <nav>
     <a href="#merge">MERGE PHYSICS</a><a href="#colecao">Coleção</a><a href="#updates">Updates</a><a href="#opiniao">Opinião</a><a href="#equipe">Equipe</a>
     <a href="#futuro">Em breve</a><a href="#estudio">O estúdio</a>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Desligar sons de toque do site" title="Sons de toque do site">🔊 Sons</button>
     <a class="cta" href="#testadores">Ser testador</a>
   </nav>
 </div></header>
@@ -171,7 +184,13 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
     <div class="btns">
       <a class="btn primary" href="#testadores">Quero ser testador</a>
       <a class="btn" href="#merge">Conhecer o jogo</a>
+      <a class="btn theme" id="wolf-theme-button" href="https://suno.com/song/7b180539-bd9f-4251-ad53-d83d18cbbacb" target="_blank" rel="noopener" data-theme-src="" aria-label="Ouvir o tema oficial da Wolf Target Studios (3 minutos e 56 segundos, abre no Suno)">▶ Ouvir tema oficial</a>
     </div>
+    <p class="theme-note">🎸 Tema oficial da Wolf Target Studios · 3:56 · rock instrumental sutil, escolhido por Gabriel. Toque no botão para ouvir — nada toca sozinho.</p>
+    <!-- Áudio local futuro: quando houver arquivo com direito de uso confirmado,
+         salvar em assets/tema-wolf-target.mp3, preencher data-theme-src do botão
+         e o src abaixo. Sem autoplay: só toca por ação do visitante. -->
+    <audio id="wolf-theme-audio" preload="none" hidden></audio>
     <div class="stats">
       <div><b>100</b><span>fases</span></div>
       <div><b>10</b><span>mundos</span></div>
@@ -332,6 +351,8 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
     <h2>Updates <em>da Wolf Target</em></h2>
     <p class="sub">Acompanhe o que mudou, o que está em teste e qual é o próximo passo. Esta área será atualizada a cada nova versão e marco importante.</p>
     <div class="timeline">
+      <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Sons de toque no site <span class="badge">Novo</span></h3><p>Microsons originais e sutis de mira/alvo em botões, slides e envios de formulário, com botão para ligar ou desligar no topo.</p></div></article>
+      <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Tema oficial da Wolf Target <span class="badge">Novo</span></h3><p>Gabriel escolheu o tema oficial do estúdio: rock instrumental sutil de 3:56. <a href="https://suno.com/song/7b180539-bd9f-4251-ad53-d83d18cbbacb" target="_blank" rel="noopener">Ouvir a faixa oficial</a>.</p></div></article>
       <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Faça parte da Wolf Target <span class="badge">Novo</span></h3><p>Área para artistas, programadores, músicos, designers, testadores, comunidade e pessoas com ideias apresentarem seu interesse.</p></div></article>
       <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Loja completa e área do testador <span class="badge">Novo</span></h3><p>Loja única com baús, recursos, skins, temas e roleta; cadastro com termo de responsabilidade, updates e área de opinião no site oficial.</p></div></article>
       <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Skins, temas e roleta fluida</h3><p>44 skins em coleções permanentes e de Natal, temas personalizáveis, roleta animada e qualidade gráfica para celulares mais fracos.</p></div></article>
@@ -472,6 +493,7 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
         <div class="socials">
           <a class="btn" href="https://www.instagram.com/wolftargetstudios/" target="_blank" rel="noopener">Instagram</a>
           <a class="btn" href="https://www.facebook.com/profile.php?id=61597622565660" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn theme" href="https://suno.com/song/7b180539-bd9f-4251-ad53-d83d18cbbacb" target="_blank" rel="noopener">▶ Tema oficial (3:56)</a>
           <a class="btn" href="mailto:wolftargetcomp@gmail.com">wolftargetcomp@gmail.com</a>
         </div>
       </div>
@@ -572,6 +594,193 @@ els.forEach(function(e){io.observe(e)})})();
   car.addEventListener('touchstart',function(e){startX=e.touches[0].clientX},{passive:true});
   car.addEventListener('touchend',function(e){if(startX===null)return;var dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>42){go(idx+(dx<0?1:-1));restart()}startX=null},{passive:true});
   go(0);restart();
+})();
+</script>
+<script>
+/* Tema oficial Wolf Target: sem autoplay. Hoje o botão abre a faixa no Suno.
+   Quando houver arquivo local licenciado em data-theme-src, o mesmo botão
+   passa a tocar/pausar dentro do site, sob controle do visitante. */
+(function(){
+  var btn=document.getElementById('wolf-theme-button');
+  var audio=document.getElementById('wolf-theme-audio');
+  if(!btn||!audio)return;
+  var src=(btn.getAttribute('data-theme-src')||'').trim();
+  if(!src)return; /* sem arquivo local licenciado: mantém link para o Suno */
+  audio.src=src;audio.loop=true;
+  btn.removeAttribute('target');
+  btn.addEventListener('click',function(e){
+    e.preventDefault();
+    if(audio.paused){audio.play();btn.textContent='⏸ Pausar tema oficial';}
+    else{audio.pause();btn.textContent='▶ Ouvir tema oficial';}
+  });
+  audio.addEventListener('ended',function(){btn.textContent='▶ Ouvir tema oficial';});
+})();
+</script>
+
+<script>
+/* Microsons originais Wolf Target — sintetizados no navegador, sem arquivos
+   de áudio, sem autoplay e em volume baixo. Identidade: a mira travando no
+   alvo (tick curto + ping ascendente) e um sopro suave de uivo distante. */
+(function(){
+  var toggle=document.getElementById('sound-toggle');
+  if(!toggle)return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var finePointer=window.matchMedia('(hover: hover) and (pointer: fine)');
+  var stored=null;
+  try{stored=window.localStorage.getItem('wolf-target-ui-sounds')}catch(e){}
+  var enabled=stored===null?!reduced.matches:stored==='1';
+  var ctx=null,master=null,unlocked=false,lastHoverAt=0,lastHoverEl=null,lastPlayAt=0;
+
+  function render(){
+    toggle.setAttribute('aria-pressed',enabled?'true':'false');
+    toggle.setAttribute('aria-label',(enabled?'Desligar':'Ligar')+' sons de toque do site');
+    toggle.textContent=enabled?'🔊 Sons':'🔇 Sons';
+  }
+  function save(){try{window.localStorage.setItem('wolf-target-ui-sounds',enabled?'1':'0')}catch(e){}}
+  function ensureContext(){
+    if(ctx)return true;
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return false;
+    ctx=new AC();
+    var comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-24;comp.knee.value=18;comp.ratio.value=8;
+    comp.attack.value=.003;comp.release.value=.12;
+    master=ctx.createGain();master.gain.value=.55;
+    master.connect(comp);comp.connect(ctx.destination);
+    return true;
+  }
+  function unlock(){
+    if(!enabled||!ensureContext())return Promise.resolve(false);
+    if(ctx.state==='running'){unlocked=true;return Promise.resolve(true)}
+    return ctx.resume().then(function(){unlocked=ctx.state==='running';return unlocked}).catch(function(){return false});
+  }
+  function tone(from,to,duration,type,gain,delay){
+    if(!ctx||!master)return;
+    var t=ctx.currentTime+(delay||0);
+    var osc=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+    osc.type=type||'sine';
+    osc.frequency.setValueAtTime(from,t);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(40,to),t+duration);
+    f.type='lowpass';f.frequency.value=5200;f.Q.value=.4;
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(gain,t+.008);
+    g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    osc.connect(f);f.connect(g);g.connect(master);
+    osc.start(t);osc.stop(t+duration+.03);
+  }
+  function noise(duration,from,to,gain,delay,type){
+    if(!ctx||!master)return;
+    var t=ctx.currentTime+(delay||0);
+    var len=Math.max(1,Math.floor(ctx.sampleRate*duration));
+    var buffer=ctx.createBuffer(1,len,ctx.sampleRate),data=buffer.getChannelData(0);
+    for(var i=0;i<len;i++)data[i]=(Math.random()*2-1)*(1-i/len);
+    var src=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    src.buffer=buffer;f.type=type||'bandpass';f.Q.value=.8;
+    f.frequency.setValueAtTime(from,t);
+    f.frequency.exponentialRampToValueAtTime(to,t+duration);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(gain,t+.018);
+    g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    src.connect(f);f.connect(g);g.connect(master);
+    src.start(t);src.stop(t+duration+.02);
+  }
+  function play(kind){
+    if(!enabled||document.hidden)return;
+    var now=performance.now();
+    if(kind==='hover'&&now-lastPlayAt<70)return;
+    lastPlayAt=now;
+    unlock().then(function(ok){
+      if(!ok||!enabled)return;
+      if(kind==='hover'){
+        if(reduced.matches||!finePointer.matches)return;
+        tone(1174,1568,.045,'triangle',.010,0);
+        noise(.025,4200,6200,.004,0,'highpass');
+      }else if(kind==='tap'){
+        noise(.035,2600,4300,.010,0,'highpass');
+        tone(659,988,.085,'sine',.024,0);
+        tone(1318,1318,.045,'triangle',.010,.045);
+      }else if(kind==='slide'){
+        if(!reduced.matches)noise(.26,520,1850,.016,0,'bandpass');
+        tone(392,587,.17,'sine',.011,0);
+        tone(1174,1174,.04,'triangle',.007,.13);
+      }else if(kind==='open'){
+        noise(.12,900,2400,.010,0,'bandpass');
+        tone(523,784,.12,'triangle',.014,0);
+      }else if(kind==='success'){
+        [659,784,988,1318].forEach(function(freq,i){tone(freq,freq,.16,'triangle',.022,i*.065)});
+        noise(.05,3600,6200,.006,.19,'highpass');
+      }else if(kind==='error'){
+        tone(196,147,.16,'sine',.018,0);
+      }else if(kind==='on'){
+        tone(659,988,.11,'triangle',.022,0);
+        tone(1318,1318,.07,'sine',.012,.07);
+      }else if(kind==='off'){
+        tone(784,523,.10,'triangle',.016,0);
+      }
+    });
+  }
+
+  render();
+  toggle.addEventListener('click',function(){
+    if(enabled){
+      play('off');
+      window.setTimeout(function(){enabled=false;save();render()},130);
+    }else{
+      enabled=true;save();render();play('on');
+    }
+  });
+
+  /* O contexto só nasce/retoma depois de uma ação do visitante. */
+  document.addEventListener('pointerdown',function(){unlock()},{passive:true});
+  document.addEventListener('keydown',function(){unlock()});
+
+  document.addEventListener('pointerover',function(e){
+    if(!enabled||!unlocked||e.pointerType!=='mouse'||reduced.matches||!finePointer.matches)return;
+    var el=e.target.closest('a,button,summary,.hub-card,.area-card,.scard');
+    if(!el||el===toggle||el===lastHoverEl)return;
+    var now=performance.now();
+    if(now-lastHoverAt<180)return;
+    lastHoverEl=el;lastHoverAt=now;play('hover');
+  },{passive:true});
+  document.addEventListener('pointerout',function(e){
+    if(lastHoverEl&&!lastHoverEl.contains(e.relatedTarget))lastHoverEl=null;
+  },{passive:true});
+
+  document.addEventListener('click',function(e){
+    if(!enabled)return;
+    var el=e.target.closest('a,button,summary,.rating label');
+    if(!el||el===toggle)return;
+    if(el.closest('.carousel')||el.matches('.car-btn,.dots button')){play('slide');return}
+    if(el.tagName==='SUMMARY'){play('open');return}
+    if(el.matches('button[type="submit"]')){play('tap');return}
+    play('tap');
+  });
+
+  var carousel=document.querySelector('.carousel'),startX=null;
+  if(carousel){
+    carousel.addEventListener('touchstart',function(e){startX=e.touches[0].clientX},{passive:true});
+    carousel.addEventListener('touchend',function(e){
+      if(startX===null)return;
+      var dx=e.changedTouches[0].clientX-startX;
+      if(Math.abs(dx)>42)play('slide');
+      startX=null;
+    },{passive:true});
+  }
+
+  /* O som de envio acompanha a validação real já existente nos formulários. */
+  ['tester-status','opinion-status','team-status'].forEach(function(id){
+    var status=document.getElementById(id);
+    if(!status||!('MutationObserver' in window))return;
+    new MutationObserver(function(){
+      var text=status.textContent||'';
+      if(/pronto|pronta|copiado/i.test(text))play('success');
+      else if(/preencha|confirme|escreva|não foi possível/i.test(text))play('error');
+    }).observe(status,{childList:true,characterData:true,subtree:true});
+  });
+
+  if(reduced.addEventListener)reduced.addEventListener('change',function(){
+    if(stored===null){enabled=!reduced.matches;render()}
+  });
 })();
 </script>
 </body>

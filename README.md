@@ -56,4 +56,32 @@ redireciona pela Porkbun:
 - Renovar os dois domínios antes do vencimento (registrados por 1 ano em dez/2026;
   renovar com a receita do jogo, conforme decisão de Gabriel).
 
+## Tema oficial (música)
+
+- **Decisão de Gabriel (24/12/2026):** tema oficial da Wolf Target Studios é a
+  opção 2 da versão sutil do Suno, **3:56** —
+  https://suno.com/song/7b180539-bd9f-4251-ad53-d83d18cbbacb
+- Registro completo: `~/workspace/wolf-target/musica-tema/TEMA-OFICIAL.md`.
+- O site tem botão **“▶ Ouvir tema oficial”** (hero e seção “O estúdio”), sem
+  autoplay: a música só começa por ação do visitante.
+- Ainda **não há arquivo de áudio local licenciado** para embutir; por isso o
+  botão abre a faixa no Suno. Baixar do Suno para embutir depende do plano e
+  dos direitos de uso comercial da conta — não baixar por vias não autorizadas.
+- Quando Gabriel entregar o arquivo baixado pela própria conta (se o plano
+  permitir uso comercial), salvar como `assets/tema-wolf-target.mp3`,
+  preencher `data-theme-src="assets/tema-wolf-target.mp3"` no botão
+  `#wolf-theme-button` e o `<audio id="wolf-theme-audio">` passa a tocar dentro
+  do site, sob controle do visitante.
+
+## Microsons de interface
+
+- Sons originais sintetizados com Web Audio no próprio navegador, sem arquivos
+  de áudio e sem custo: hover/toque em botões, abertura de slides/detalhes e
+  confirmação ou erro no envio dos formulários.
+- Volume baixo, sem autoplay: o áudio só é liberado após uma ação do visitante.
+- Botão **🔊 Sons / 🔇 Sons** no topo liga e desliga; a escolha fica salva no
+  navegador do visitante.
+- Com `prefers-reduced-motion`, os sons começam desligados e hover/whoosh são
+  suprimidos mesmo se o visitante ligar os sons manualmente.
+
 © 2026 Wolf Target Studios. Todos os direitos reservados.
