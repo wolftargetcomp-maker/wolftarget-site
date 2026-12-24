@@ -172,6 +172,28 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
 .track.official .meta span{border-color:rgba(255,215,94,.65);color:#fff3c4}
 .track .btn{padding:12px 20px}
 @media(prefers-reduced-motion:reduce){.track:hover{transform:none}}
+
+/* player interno Wolf Target */
+.player-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding:16px 20px;border:1px solid rgba(255,215,94,.5);border-radius:20px;background:linear-gradient(140deg,rgba(43,26,102,.92),rgba(10,18,48,.92));box-shadow:0 18px 44px rgba(0,0,0,.38)}
+.player-bar .now{flex:1 1 220px;min-width:0}
+.player-bar .now small{display:block;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-size:.72rem;font-weight:900}
+.player-bar .now b{font-size:1.08rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pbtn{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(8,6,26,.6);color:var(--txt);font-size:1rem;cursor:pointer;transition:transform .18s,border-color .18s}
+.pbtn:hover{transform:translateY(-2px);border-color:var(--gold)}
+.pbtn.main{width:56px;height:56px;font-size:1.2rem;background:linear-gradient(140deg,var(--gold),#ff9a3d);color:#241300;border-color:transparent;font-weight:900}
+.pbtn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.player-bar input[type=range]{accent-color:var(--gold);cursor:pointer}
+.player-bar .vol{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:.85rem;font-weight:800}
+.track.playing{border-color:var(--gold);box-shadow:0 24px 60px rgba(255,154,61,.28)}
+.track .eq{display:none;gap:3px;align-items:flex-end;height:16px;margin-left:10px;vertical-align:middle}
+.track.playing .eq{display:inline-flex}
+.track .eq i{width:4px;background:var(--gold);border-radius:2px;animation:eqb .7s ease-in-out infinite alternate}
+.track .eq i:nth-child(2){animation-delay:.18s}.track .eq i:nth-child(3){animation-delay:.36s}
+@keyframes eqb{from{height:5px}to{height:16px}}
+.track .seekrow{display:flex;align-items:center;gap:10px;margin-top:16px}
+.track .seekrow input{flex:1;accent-color:var(--gold);cursor:pointer;min-width:0}
+.track .time{font-size:.82rem;font-weight:800;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.track .eq i{animation:none;height:10px}.pbtn:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -197,13 +219,9 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
     <div class="btns">
       <a class="btn primary" href="#testadores">Quero ser testador</a>
       <a class="btn" href="#merge">Conhecer o jogo</a>
-      <a class="btn theme" id="wolf-theme-button" href="https://suno.com/song/7b180539-bd9f-4251-ad53-d83d18cbbacb" target="_blank" rel="noopener" data-theme-src="" aria-label="Ouvir o tema oficial da Wolf Target Studios (3 minutos e 56 segundos, abre no Suno)">▶ Ouvir tema oficial</a>
+      <button class="btn theme play-track" id="wolf-theme-button" type="button" data-index="0" aria-label="Tocar o tema oficial da Wolf Target Studios">▶ Ouvir tema oficial</button>
     </div>
-    <p class="theme-note">🎸 Tema oficial da Wolf Target Studios · 3:56 · rock instrumental sutil, escolhido por Gabriel. Toque no botão para ouvir — nada toca sozinho.</p>
-    <!-- Áudio local futuro: quando houver arquivo com direito de uso confirmado,
-         salvar em assets/tema-wolf-target.mp3, preencher data-theme-src do botão
-         e o src abaixo. Sem autoplay: só toca por ação do visitante. -->
-    <audio id="wolf-theme-audio" preload="none" hidden></audio>
+    <p class="theme-note">🎸 Tema oficial da Wolf Target Studios · “Alvo na Névoa” · rock instrumental sutil, tocando aqui dentro do site. Nada toca sozinho.</p>
     <div class="stats">
       <div><b>100</b><span>fases</span></div>
       <div><b>10</b><span>mundos</span></div>
@@ -365,7 +383,7 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
     <p class="sub">Acompanhe o que mudou, o que está em teste e qual é o próximo passo. Esta área será atualizada a cada nova versão e marco importante.</p>
     <div class="timeline">
       <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Sons de toque no site <span class="badge">Novo</span></h3><p>Microsons originais e sutis de mira/alvo em botões, slides e envios de formulário, com botão para ligar ou desligar no topo.</p></div></article>
-      <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Tema oficial da Wolf Target <span class="badge">Novo</span></h3><p>Gabriel escolheu o tema oficial do estúdio: rock instrumental sutil de 3:56. <a href="https://suno.com/song/7b180539-bd9f-4251-ad53-d83d18cbbacb" target="_blank" rel="noopener">Ouvir a faixa oficial</a>.</p></div></article>
+      <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Temas da Wolf Target no site <span class="badge">Novo</span></h3><p>Quatro temas instrumentais originais do estúdio tocando aqui dentro: duas versões sutis e duas pesadas, com o oficial “Alvo na Névoa” em destaque. <a href="#musicas">Ouvir na seção Músicas</a>.</p></div></article>
       <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Faça parte da Wolf Target <span class="badge">Novo</span></h3><p>Área para artistas, programadores, músicos, designers, testadores, comunidade e pessoas com ideias apresentarem seu interesse.</p></div></article>
       <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Loja completa e área do testador <span class="badge">Novo</span></h3><p>Loja única com baús, recursos, skins, temas e roleta; cadastro com termo de responsabilidade, updates e área de opinião no site oficial.</p></div></article>
       <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Skins, temas e roleta fluida</h3><p>44 skins em coleções permanentes e de Natal, temas personalizáveis, roleta animada e qualidade gráfica para celulares mais fracos.</p></div></article>
@@ -497,40 +515,54 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
   <section id="musicas" class="reveal">
     <p class="eyebrow">Trilha sonora</p>
     <h2>Músicas <em>da Wolf Target</em></h2>
-    <p class="sub">Quatro temas instrumentais criados para o estúdio: primeiro as duas
-    versões sutis, depois as duas pesadas. A faixa oficial, escolhida por Gabriel,
-    está em destaque. Nada toca sozinho — toque em ouvir quando quiser.</p>
+    <p class="sub">Quatro temas instrumentais originais, criados para o estúdio:
+    primeiro as duas versões sutis, depois as duas pesadas. A faixa oficial está
+    em destaque. Tocam aqui dentro do site — nada toca sozinho, aperte o play
+    quando quiser.</p>
+    <div class="player-bar" aria-label="Player de músicas da Wolf Target">
+      <button class="pbtn" id="player-prev" type="button" aria-label="Faixa anterior">⏮</button>
+      <button class="pbtn main" id="player-toggle" type="button" aria-label="Tocar o tema oficial">▶</button>
+      <button class="pbtn" id="player-next" type="button" aria-label="Próxima faixa">⏭</button>
+      <div class="now"><small>Agora no player</small><b id="player-now">★ Alvo na Névoa — tema oficial</b></div>
+      <button class="pbtn" id="player-loop" type="button" aria-pressed="false" aria-label="Repetir a faixa atual" title="Repetir faixa">🔁</button>
+      <label class="vol">🔊 <input id="player-volume" type="range" min="0" max="100" value="85" aria-label="Volume do player"></label>
+    </div>
+    <audio id="wolf-player-audio" preload="none"></audio>
     <div class="playlist">
-      <article class="track official">
+      <article class="track official" data-src="audio/01-alvo-na-nevoa-tema-oficial.txt" data-encoding="base64" data-title="★ Alvo na Névoa — tema oficial">
         <span class="num">01 · Sutil</span>
-        <h3>Tema oficial Wolf Target</h3>
-        <p>Rock instrumental sutil e elegante, com abertura tensa e contida e o motivo do lobo mirando o alvo.</p>
-        <div class="meta"><span>★ Oficial</span><span>3:56</span><span>Instrumental</span></div>
-        <a class="btn primary" href="https://suno.com/song/7b180539-bd9f-4251-ad53-d83d18cbbacb" target="_blank" rel="noopener" aria-label="Ouvir o tema oficial da Wolf Target Studios, 3 minutos e 56 segundos, abre no Suno">▶ Ouvir oficial</a>
+        <h3>Alvo na Névoa<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></h3>
+        <p>O tema oficial da Wolf Target: rock instrumental sutil e elegante, dedilhado sobre pulso contido e o motivo do lobo que sobe como um uivo e pousa no alvo.</p>
+        <div class="meta"><span>★ Oficial</span><span>0:51</span><span>112 BPM</span><span>Ré menor</span></div>
+        <button class="btn primary play-btn" type="button" aria-label="Tocar Alvo na Névoa, tema oficial">▶ Ouvir oficial</button>
+        <div class="seekrow"><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Progresso de Alvo na Névoa"><span class="time">0:00 / 0:51</span></div>
       </article>
-      <article class="track">
+      <article class="track" data-src="audio/02-uivo-distante.txt" data-encoding="base64" data-title="Uivo Distante">
         <span class="num">02 · Sutil</span>
-        <h3>Tema sutil — versão 2</h3>
-        <p>A outra leitura suave do tema: guitarra melódica controlada e bateria firme, sem exagero.</p>
-        <div class="meta"><span>Sutil</span><span>3:42</span><span>Instrumental</span></div>
-        <a class="btn theme" href="https://suno.com/song/b6b26861-4b38-4cf2-8c62-0df1cad72075" target="_blank" rel="noopener" aria-label="Ouvir a versão sutil 2 do tema Wolf Target, 3 minutos e 42 segundos, abre no Suno">▶ Ouvir</a>
+        <h3>Uivo Distante<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></h3>
+        <p>A leitura mais calma do estúdio: arpejos cristalinos, bateria em meio-tempo e uma linha de guitarra esparsa, como um uivo longe na névoa.</p>
+        <div class="meta"><span>Sutil</span><span>0:50</span><span>96 BPM</span><span>Lá menor</span></div>
+        <button class="btn theme play-btn" type="button" aria-label="Tocar Uivo Distante">▶ Ouvir</button>
+        <div class="seekrow"><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Progresso de Uivo Distante"><span class="time">0:00 / 0:50</span></div>
       </article>
-      <article class="track">
+      <article class="track" data-src="audio/03-mira-vermelha.txt" data-encoding="base64" data-title="Mira Vermelha">
         <span class="num">03 · Pesada</span>
-        <h3>Tema pesado — versão 1</h3>
-        <p>Metal instrumental de abertura tensa, guitarras graves e energia de menu de jogo grande.</p>
-        <div class="meta"><span>Pesada</span><span>3:49</span><span>Instrumental</span></div>
-        <a class="btn theme" href="https://suno.com/song/eeb65a3e-3332-4c88-be7c-c3e73d68a2be" target="_blank" rel="noopener" aria-label="Ouvir a versão pesada 1 do tema Wolf Target, cerca de 3 minutos e 49 segundos, abre no Suno">▶ Ouvir</a>
+        <h3>Mira Vermelha<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></h3>
+        <p>Metal instrumental de tensão crescente: riff grave com palm mute, refrão de acordes e clímax de bumbo duplo — a mira vermelha travando no alvo.</p>
+        <div class="meta"><span>Pesada</span><span>0:47</span><span>142 BPM</span><span>Mi menor</span></div>
+        <button class="btn theme play-btn" type="button" aria-label="Tocar Mira Vermelha">▶ Ouvir</button>
+        <div class="seekrow"><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Progresso de Mira Vermelha"><span class="time">0:00 / 0:47</span></div>
       </article>
-      <article class="track">
+      <article class="track" data-src="audio/04-presa-e-precisao.txt" data-encoding="base64" data-title="Presa e Precisão">
         <span class="num">04 · Pesada</span>
-        <h3>Tema pesado — versão 2</h3>
-        <p>A segunda versão pesada, com o mesmo espírito predador e preciso da mira Wolf Target.</p>
-        <div class="meta"><span>Pesada</span><span>3:40</span><span>Instrumental</span></div>
-        <a class="btn theme" href="https://suno.com/song/2b28ac41-03d7-4d31-9ec6-c09f7c7bd40c" target="_blank" rel="noopener" aria-label="Ouvir a versão pesada 2 do tema Wolf Target, 3 minutos e 40 segundos, abre no Suno">▶ Ouvir</a>
+        <h3>Presa e Precisão<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></h3>
+        <p>Rock pesado e dirigido, guitarras em colcheias marcadas e motivo cortante: o predador paciente que nunca erra o bote.</p>
+        <div class="meta"><span>Pesada</span><span>0:44</span><span>130 BPM</span><span>Dó# menor</span></div>
+        <button class="btn theme play-btn" type="button" aria-label="Tocar Presa e Precisão">▶ Ouvir</button>
+        <div class="seekrow"><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Progresso de Presa e Precisão"><span class="time">0:00 / 0:44</span></div>
       </article>
     </div>
-    <p class="note">As faixas abrem no Suno. Para tocar dentro do site, os arquivos precisam ser baixados pela conta do estúdio com os direitos de uso confirmados.</p>
+    <p class="note">Temas originais da Wolf Target Studios, feitos para repetir em loop. © 2026 Wolf Target Studios.</p>
   </section>
 
   <section id="estudio" class="reveal">
@@ -546,7 +578,7 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
         <div class="socials">
           <a class="btn" href="https://www.instagram.com/wolftargetstudios/" target="_blank" rel="noopener">Instagram</a>
           <a class="btn" href="https://www.facebook.com/profile.php?id=61597622565660" target="_blank" rel="noopener">Facebook</a>
-          <a class="btn theme" href="https://suno.com/song/7b180539-bd9f-4251-ad53-d83d18cbbacb" target="_blank" rel="noopener">▶ Tema oficial (3:56)</a>
+          <button class="btn theme play-track" type="button" data-index="0">▶ Tema oficial</button>
           <a class="btn" href="mailto:wolftargetcomp@gmail.com">wolftargetcomp@gmail.com</a>
         </div>
       </div>
@@ -651,23 +683,112 @@ els.forEach(function(e){io.observe(e)})})();
 })();
 </script>
 <script>
-/* Tema oficial Wolf Target: sem autoplay. Hoje o botão abre a faixa no Suno.
-   Quando houver arquivo local licenciado em data-theme-src, o mesmo botão
-   passa a tocar/pausar dentro do site, sob controle do visitante. */
+/* Player interno Wolf Target: sem autoplay, só toca por ação do visitante.
+   Playlist na ordem sutis primeiro, oficial em destaque. */
 (function(){
-  var btn=document.getElementById('wolf-theme-button');
-  var audio=document.getElementById('wolf-theme-audio');
-  if(!btn||!audio)return;
-  var src=(btn.getAttribute('data-theme-src')||'').trim();
-  if(!src)return; /* sem arquivo local licenciado: mantém link para o Suno */
-  audio.src=src;audio.loop=true;
-  btn.removeAttribute('target');
-  btn.addEventListener('click',function(e){
-    e.preventDefault();
-    if(audio.paused){audio.play();btn.textContent='⏸ Pausar tema oficial';}
-    else{audio.pause();btn.textContent='▶ Ouvir tema oficial';}
+  var audio=document.getElementById('wolf-player-audio');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.track[data-src]'));
+  if(!audio||!cards.length)return;
+  var toggle=document.getElementById('player-toggle'),
+      prev=document.getElementById('player-prev'),
+      next=document.getElementById('player-next'),
+      loopBtn=document.getElementById('player-loop'),
+      vol=document.getElementById('player-volume'),
+      now=document.getElementById('player-now');
+  var current=0, loaded=-1, loop=false;
+  audio.volume=0.85;
+  function fmt(s){if(!isFinite(s)||s<0)s=0;var m=Math.floor(s/60),r=Math.floor(s%60);
+    return m+':'+(r<10?'0':'')+r}
+  function label(i){
+    var btn=cards[i].querySelector('.play-btn');
+    var playing=(i===current&&loaded===i&&!audio.paused);
+    if(btn)btn.textContent=playing?'⏸ Pausar':(i===0?'▶ Ouvir oficial':'▶ Ouvir');
+    cards[i].classList.toggle('playing',playing);
+  }
+  function refresh(){
+    cards.forEach(function(_,i){label(i)});
+    var playing=(loaded===current&&!audio.paused);
+    toggle.textContent=playing?'⏸':'▶';
+    toggle.setAttribute('aria-label',(playing?'Pausar ':'Tocar ')+cards[current].getAttribute('data-title'));
+    now.textContent=cards[current].getAttribute('data-title');
+  }
+  var blobUrls={}, loadToken=0;
+  function resolveSrc(i,done){
+    var card=cards[i],src=card.getAttribute('data-src');
+    if(card.getAttribute('data-encoding')!=='base64'){done(src);return}
+    if(blobUrls[i]){done(blobUrls[i]);return}
+    fetch(src).then(function(r){return r.text()}).then(function(b64){
+      var bin=atob(b64.trim()),bytes=new Uint8Array(bin.length);
+      for(var k=0;k<bin.length;k++)bytes[k]=bin.charCodeAt(k);
+      blobUrls[i]=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+      done(blobUrls[i]);
+    }).catch(function(){refresh()});
+  }
+  function load(i,autoplay){
+    current=(i+cards.length)%cards.length;
+    var target=current,token=++loadToken;
+    if(loaded!==target){
+      loaded=target;
+      resolveSrc(target,function(url){
+        if(token!==loadToken)return;
+        audio.src=url;
+        if(autoplay){var p=audio.play();if(p&&p.catch)p.catch(function(){refresh()})}
+        refresh();
+      });
+    }else if(autoplay){
+      var p=audio.play();if(p&&p.catch)p.catch(function(){refresh()});
+    }
+    refresh();
+  }
+  function toggleTrack(i){
+    if(loaded===i&&current===i){
+      if(audio.paused){var p=audio.play();if(p&&p.catch)p.catch(function(){refresh()})}
+      else audio.pause();
+      refresh();
+    }else load(i,true);
+  }
+  cards.forEach(function(card,i){
+    card.querySelector('.play-btn').addEventListener('click',function(){toggleTrack(i)});
+    var seek=card.querySelector('.seek');
+    seek.addEventListener('input',function(){
+      var frac=seek.value/1000;
+      function apply(){if(isFinite(audio.duration))audio.currentTime=frac*audio.duration}
+      if(loaded!==i){load(i,false);audio.addEventListener('loadedmetadata',function h(){
+        audio.removeEventListener('loadedmetadata',h);apply()})}
+      else{current=i;apply()}
+      refresh();
+    });
   });
-  audio.addEventListener('ended',function(){btn.textContent='▶ Ouvir tema oficial';});
+  Array.prototype.forEach.call(document.querySelectorAll('.play-track'),function(btn){
+    btn.addEventListener('click',function(){
+      toggleTrack(parseInt(btn.getAttribute('data-index')||'0',10));
+    });
+  });
+  toggle.addEventListener('click',function(){toggleTrack(current)});
+  prev.addEventListener('click',function(){load(current-1,true)});
+  next.addEventListener('click',function(){load(current+1,true)});
+  loopBtn.addEventListener('click',function(){
+    loop=!loop;loopBtn.setAttribute('aria-pressed',loop?'true':'false');
+  });
+  vol.addEventListener('input',function(){audio.volume=vol.value/100});
+  audio.addEventListener('timeupdate',function(){
+    if(loaded<0)return;
+    var card=cards[loaded],seek=card.querySelector('.seek'),time=card.querySelector('.time');
+    if(isFinite(audio.duration)&&audio.duration>0){
+      seek.value=Math.round(audio.currentTime/audio.duration*1000);
+      time.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);
+    }
+  });
+  audio.addEventListener('play',refresh);
+  audio.addEventListener('pause',refresh);
+  audio.addEventListener('ended',function(){
+    var card=cards[loaded];
+    if(card){card.querySelector('.seek').value=0}
+    if(loop){audio.currentTime=0;audio.play()}
+    else if(current<cards.length-1)load(current+1,true);
+    else refresh();
+  });
+  refresh();
 })();
 </script>
 

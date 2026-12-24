@@ -56,22 +56,21 @@ redireciona pela Porkbun:
 - Renovar os dois domínios antes do vencimento (registrados por 1 ano em dez/2026;
   renovar com a receita do jogo, conforme decisão de Gabriel).
 
-## Tema oficial (música)
+## Temas musicais (player interno)
 
-- **Decisão de Gabriel (24/12/2026):** tema oficial da Wolf Target Studios é a
-  opção 2 da versão sutil do Suno, **3:56** —
-  https://suno.com/song/7b180539-bd9f-4251-ad53-d83d18cbbacb
-- Registro completo: `~/workspace/wolf-target/musica-tema/TEMA-OFICIAL.md`.
-- O site tem botão **“▶ Ouvir tema oficial”** (hero e seção “O estúdio”), sem
-  autoplay: a música só começa por ação do visitante.
-- Ainda **não há arquivo de áudio local licenciado** para embutir; por isso o
-  botão abre a faixa no Suno. Baixar do Suno para embutir depende do plano e
-  dos direitos de uso comercial da conta — não baixar por vias não autorizadas.
-- Quando Gabriel entregar o arquivo baixado pela própria conta (se o plano
-  permitir uso comercial), salvar como `assets/tema-wolf-target.mp3`,
-  preencher `data-theme-src="assets/tema-wolf-target.mp3"` no botão
-  `#wolf-theme-button` e o `<audio id="wolf-theme-audio">` passa a tocar dentro
-  do site, sob controle do visitante.
+- **24/12/2026:** Gabriel pediu para a equipe criar as músicas. Quatro temas
+  instrumentais originais (síntese própria, sem copiar obra existente),
+  sutis primeiro e pesadas depois, tocando dentro do site sem autoplay:
+  1. ★ “Alvo na Névoa” — tema oficial no site (0:51)
+  2. “Uivo Distante” (0:50)
+  3. “Mira Vermelha” (0:47)
+  4. “Presa e Precisão” (0:44)
+- Arquivos: `assets/audio/*.mp3`; gerador e registro em
+  `~/workspace/wolf-target/musica-tema/` (`gerar_quatro_temas.py`,
+  `TEMA-OFICIAL.md`).
+- No pacote publicável os MP3 vão como arquivos base64 separados em
+  `publicar/audio/*.txt`, carregados sob demanda pelo player, pois o
+  conector GitHub só publica arquivos UTF-8 (sem binários).
 
 ## Microsons de interface
 
