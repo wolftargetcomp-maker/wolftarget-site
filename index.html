@@ -203,6 +203,7 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
   <nav>
     <a href="#merge">MERGE PHYSICS</a><a href="#colecao">Coleção</a><a href="#updates">Updates</a><a href="#opiniao">Opinião</a><a href="#equipe">Equipe</a>
     <a href="#musicas">Músicas</a><a href="#futuro">Em breve</a><a href="#estudio">O estúdio</a>
+    <button class="sound-toggle" id="music-toggle" type="button" aria-pressed="true" aria-label="Desligar música de fundo do site" title="Música de fundo do site">🎵 Música</button>
     <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Desligar sons de toque do site" title="Sons de toque do site">🔊 Sons</button>
     <a class="cta" href="#testadores">Ser testador</a>
   </nav>
@@ -219,9 +220,9 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
     <div class="btns">
       <a class="btn primary" href="#testadores">Quero ser testador</a>
       <a class="btn" href="#merge">Conhecer o jogo</a>
-      <button class="btn theme play-track" id="wolf-theme-button" type="button" data-index="0" aria-label="Tocar o tema oficial da Wolf Target Studios">▶ Ouvir tema oficial</button>
+      <button class="btn theme play-track" id="wolf-theme-button" type="button" data-index="0" aria-label="Tocar Alvo na Névoa">▶ Ouvir Alvo na Névoa</button>
     </div>
-    <p class="theme-note">🎸 Tema oficial da Wolf Target Studios · “Alvo na Névoa” · rock instrumental sutil, tocando aqui dentro do site. Nada toca sozinho.</p>
+    <p class="theme-note">🎸 Música de fundo da Wolf Target Studios: começa após seu primeiro toque ou clique na página, em volume baixo. Para desligar, use o botão 🎵 Música no topo.</p>
     <div class="stats">
       <div><b>100</b><span>fases</span></div>
       <div><b>10</b><span>mundos</span></div>
@@ -383,7 +384,7 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
     <p class="sub">Acompanhe o que mudou, o que está em teste e qual é o próximo passo. Esta área será atualizada a cada nova versão e marco importante.</p>
     <div class="timeline">
       <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Sons de toque no site <span class="badge">Novo</span></h3><p>Microsons originais e sutis de mira/alvo em botões, slides e envios de formulário, com botão para ligar ou desligar no topo.</p></div></article>
-      <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Temas da Wolf Target no site <span class="badge">Novo</span></h3><p>Quatro temas instrumentais originais do estúdio tocando aqui dentro: duas versões sutis e duas pesadas, com o oficial “Alvo na Névoa” em destaque. <a href="#musicas">Ouvir na seção Músicas</a>.</p></div></article>
+      <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Músicas da Wolf Target no site <span class="badge">Novo</span></h3><p>Quatro músicas instrumentais originais do estúdio tocando aqui dentro: primeiro as duas sutis, depois as duas pesadas. A música de fundo começa após o primeiro toque ou clique e pode ser desligada no botão 🎵 Música. <a href="#musicas">Ouvir na seção Músicas</a>.</p></div></article>
       <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Faça parte da Wolf Target <span class="badge">Novo</span></h3><p>Área para artistas, programadores, músicos, designers, testadores, comunidade e pessoas com ideias apresentarem seu interesse.</p></div></article>
       <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Loja completa e área do testador <span class="badge">Novo</span></h3><p>Loja única com baús, recursos, skins, temas e roleta; cadastro com termo de responsabilidade, updates e área de opinião no site oficial.</p></div></article>
       <article class="update"><time datetime="2026-12-24">24 dez 2026</time><div><h3>Skins, temas e roleta fluida</h3><p>44 skins em coleções permanentes e de Natal, temas personalizáveis, roleta animada e qualidade gráfica para celulares mais fracos.</p></div></article>
@@ -515,26 +516,26 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
   <section id="musicas" class="reveal">
     <p class="eyebrow">Trilha sonora</p>
     <h2>Músicas <em>da Wolf Target</em></h2>
-    <p class="sub">Quatro temas instrumentais originais, criados para o estúdio:
-    primeiro as duas versões sutis, depois as duas pesadas. A faixa oficial está
-    em destaque. Tocam aqui dentro do site — nada toca sozinho, aperte o play
-    quando quiser.</p>
+    <p class="sub">Quatro músicas instrumentais originais, criadas para o estúdio:
+    primeiro as duas sutis, depois as duas pesadas. A música de fundo toca
+    nativamente após seu primeiro toque ou clique na página, em volume baixo,
+    e pode ser desligada a qualquer momento no botão 🎵 Música no topo.</p>
     <div class="player-bar" aria-label="Player de músicas da Wolf Target">
       <button class="pbtn" id="player-prev" type="button" aria-label="Faixa anterior">⏮</button>
-      <button class="pbtn main" id="player-toggle" type="button" aria-label="Tocar o tema oficial">▶</button>
+      <button class="pbtn main" id="player-toggle" type="button" aria-label="Tocar Alvo na Névoa">▶</button>
       <button class="pbtn" id="player-next" type="button" aria-label="Próxima faixa">⏭</button>
-      <div class="now"><small>Agora no player</small><b id="player-now">★ Alvo na Névoa — tema oficial</b></div>
+      <div class="now"><small>Agora no player</small><b id="player-now">Alvo na Névoa</b></div>
       <button class="pbtn" id="player-loop" type="button" aria-pressed="false" aria-label="Repetir a faixa atual" title="Repetir faixa">🔁</button>
-      <label class="vol">🔊 <input id="player-volume" type="range" min="0" max="100" value="85" aria-label="Volume do player"></label>
+      <label class="vol">🔊 <input id="player-volume" type="range" min="0" max="100" value="35" aria-label="Volume do player"></label>
     </div>
     <audio id="wolf-player-audio" preload="none"></audio>
     <div class="playlist">
-      <article class="track official" data-src="audio/01-alvo-na-nevoa-tema-oficial.txt" data-encoding="base64" data-title="★ Alvo na Névoa — tema oficial">
+      <article class="track official" data-src="audio/01-alvo-na-nevoa-tema-oficial.txt" data-encoding="base64" data-title="Alvo na Névoa">
         <span class="num">01 · Sutil</span>
         <h3>Alvo na Névoa<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></h3>
-        <p>O tema oficial da Wolf Target: rock instrumental sutil e elegante, dedilhado sobre pulso contido e o motivo do lobo que sobe como um uivo e pousa no alvo.</p>
-        <div class="meta"><span>★ Oficial</span><span>0:51</span><span>112 BPM</span><span>Ré menor</span></div>
-        <button class="btn primary play-btn" type="button" aria-label="Tocar Alvo na Névoa, tema oficial">▶ Ouvir oficial</button>
+        <p>Rock instrumental sutil e elegante, dedilhado sobre pulso contido e o motivo do lobo que sobe como um uivo e pousa no alvo.</p>
+        <div class="meta"><span>Sutil</span><span>0:51</span><span>112 BPM</span><span>Ré menor</span></div>
+        <button class="btn primary play-btn" type="button" aria-label="Tocar Alvo na Névoa">▶ Ouvir</button>
         <div class="seekrow"><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Progresso de Alvo na Névoa"><span class="time">0:00 / 0:51</span></div>
       </article>
       <article class="track" data-src="audio/02-uivo-distante.txt" data-encoding="base64" data-title="Uivo Distante">
@@ -562,7 +563,7 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
         <div class="seekrow"><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Progresso de Presa e Precisão"><span class="time">0:00 / 0:44</span></div>
       </article>
     </div>
-    <p class="note">Temas originais da Wolf Target Studios, feitos para repetir em loop. © 2026 Wolf Target Studios.</p>
+    <p class="note">Músicas originais da Wolf Target Studios, feitas para tocar em sequência. © 2026 Wolf Target Studios.</p>
   </section>
 
   <section id="estudio" class="reveal">
@@ -578,7 +579,7 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
         <div class="socials">
           <a class="btn" href="https://www.instagram.com/wolftargetstudios/" target="_blank" rel="noopener">Instagram</a>
           <a class="btn" href="https://www.facebook.com/profile.php?id=61597622565660" target="_blank" rel="noopener">Facebook</a>
-          <button class="btn theme play-track" type="button" data-index="0">▶ Tema oficial</button>
+          <button class="btn theme play-track" type="button" data-index="0">▶ Ouvir Alvo na Névoa</button>
           <a class="btn" href="mailto:wolftargetcomp@gmail.com">wolftargetcomp@gmail.com</a>
         </div>
       </div>
@@ -683,8 +684,10 @@ els.forEach(function(e){io.observe(e)})})();
 })();
 </script>
 <script>
-/* Player interno Wolf Target: sem autoplay, só toca por ação do visitante.
-   Playlist na ordem sutis primeiro, oficial em destaque. */
+/* Player interno Wolf Target: música de fundo nativa após a primeira
+   interação do visitante (navegadores bloqueiam autoplay com som antes
+   disso), em volume baixo e com botão claro para desligar.
+   Playlist na ordem sutis primeiro, depois as pesadas, em sequência. */
 (function(){
   var audio=document.getElementById('wolf-player-audio');
   var cards=Array.prototype.slice.call(document.querySelectorAll('.track[data-src]'));
@@ -696,13 +699,13 @@ els.forEach(function(e){io.observe(e)})})();
       vol=document.getElementById('player-volume'),
       now=document.getElementById('player-now');
   var current=0, loaded=-1, loop=false;
-  audio.volume=0.85;
+  audio.volume=0.35;
   function fmt(s){if(!isFinite(s)||s<0)s=0;var m=Math.floor(s/60),r=Math.floor(s%60);
     return m+':'+(r<10?'0':'')+r}
   function label(i){
     var btn=cards[i].querySelector('.play-btn');
     var playing=(i===current&&loaded===i&&!audio.paused);
-    if(btn)btn.textContent=playing?'⏸ Pausar':(i===0?'▶ Ouvir oficial':'▶ Ouvir');
+    if(btn)btn.textContent=playing?'⏸ Pausar':'▶ Ouvir';
     cards[i].classList.toggle('playing',playing);
   }
   function refresh(){
@@ -785,9 +788,40 @@ els.forEach(function(e){io.observe(e)})})();
     var card=cards[loaded];
     if(card){card.querySelector('.seek').value=0}
     if(loop){audio.currentTime=0;audio.play()}
-    else if(current<cards.length-1)load(current+1,true);
-    else refresh();
+    else load(current+1,true);
   });
+  /* Música de fundo: ligada por padrão, preferência salva no navegador. */
+  var musicToggle=document.getElementById('music-toggle');
+  var musicStored=null;
+  try{musicStored=window.localStorage.getItem('wolf-target-background-music')}catch(e){}
+  var musicEnabled=musicStored===null?true:musicStored==='1';
+  var backgroundStarted=false;
+  function renderMusicToggle(){
+    if(!musicToggle)return;
+    musicToggle.setAttribute('aria-pressed',musicEnabled?'true':'false');
+    musicToggle.setAttribute('aria-label',(musicEnabled?'Desligar':'Ligar')+' música de fundo do site');
+    musicToggle.textContent=musicEnabled?'🎵 Música':'🔇 Música';
+  }
+  function saveMusic(){try{window.localStorage.setItem('wolf-target-background-music',musicEnabled?'1':'0')}catch(e){}}
+  function startBackground(){
+    if(!musicEnabled||backgroundStarted)return;
+    backgroundStarted=true;
+    if(loaded<0)load(0,true);
+    else if(audio.paused){var p=audio.play();if(p&&p.catch)p.catch(function(){refresh()})}
+  }
+  ['pointerdown','touchstart','keydown'].forEach(function(ev){
+    document.addEventListener(ev,function handler(e){
+      if(musicToggle&&e.target===musicToggle)return;
+      document.removeEventListener(ev,handler);
+      startBackground();
+    },{passive:true});
+  });
+  if(musicToggle)musicToggle.addEventListener('click',function(){
+    musicEnabled=!musicEnabled;saveMusic();renderMusicToggle();
+    if(!musicEnabled){audio.pause();refresh()}
+    else{backgroundStarted=false;startBackground()}
+  });
+  renderMusicToggle();
   refresh();
 })();
 </script>
