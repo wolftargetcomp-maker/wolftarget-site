@@ -248,6 +248,9 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
 .pix-keybox .btn{border:0;cursor:pointer;font:inherit;background:linear-gradient(90deg,#2fae5f,#177245);box-shadow:0 12px 34px rgba(47,174,95,.4)}
 .pix-status{min-height:1.4em;color:#8ff0ae;font-weight:900;margin:14px 0 0}
 @media(max-width:820px){.pix-panel{grid-template-columns:1fr}}
+.feedback-fab{position:fixed;right:16px;bottom:16px;z-index:60;background:linear-gradient(180deg,#e8a91c,#9a6408);color:#fff;border:1px solid #ffd166;border-radius:99px;padding:13px 18px;font-weight:900;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.feedback-fab:hover{filter:brightness(1.1)}
+@media(max-width:560px){.feedback-fab{right:12px;bottom:12px;padding:11px 15px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -285,6 +288,7 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
         <div class="btns">
           <a class="btn primary" href="#testadores">Quero ser testador</a>
           <a class="btn" href="#merge">Conhecer o jogo</a>
+          <a class="btn" href="#opiniao" data-feedback="MERGE PHYSICS">💬 Dar feedback</a>
           <button class="btn theme play-track" id="wolf-theme-button" type="button" data-index="0" aria-label="Tocar Alvo na Névoa">▶ Ouvir Alvo na Névoa</button>
         </div>
         <div class="game-meta"><span>100 fases</span><span>10 mundos</span><span>44 skins</span><span>20 capítulos musicais</span></div>
@@ -301,6 +305,7 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
         <div class="btns">
           <a class="btn primary" href="ultima-linha/">▶ Jogar agora</a>
           <a class="btn" href="#futuro">Ver o projeto</a>
+          <a class="btn" href="#opiniao" data-feedback="ÚLTIMA LINHA">💬 Dar feedback</a>
         </div>
         <div class="game-meta"><span>3 mapas</span><span>15 tipos de monstros</span><span>Ordens do posto</span><span>Eventos da noite</span></div>
         <p class="theme-note">📱 No celular, jogue em paisagem para enxergar a rua inteira e posicionar suas defesas com precisão.</p>
@@ -484,13 +489,14 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
 
   <section id="opiniao" class="reveal">
     <p class="eyebrow">Sua voz importa</p>
-    <h2>Área de opinião</h2>
-    <p class="sub">Selecione o jogo, conte o que achou e ajude a Wolf Target a melhorar. Elogio, sugestão, dificuldade ou problema: tudo é lido com carinho.</p>
+    <h2>Caixinha de <em>feedback</em></h2>
+    <p class="sub">Jogou o MERGE PHYSICS ou o ÚLTIMA LINHA? Selecione o jogo, conte o que achou e ajude a Wolf Target a melhorar e aperfeiçoar. Elogio, sugestão, dificuldade ou problema: tudo é lido com carinho.</p>
     <form class="panel" id="opinion-form" novalidate>
       <div class="form-grid">
         <div class="field"><label for="o-jogo">Sobre qual jogo?</label>
           <select id="o-jogo" required>
             <option value="MERGE PHYSICS">MERGE PHYSICS</option>
+            <option value="ÚLTIMA LINHA">ÚLTIMA LINHA</option>
             <option value="Ecos do Véu">Ecos do Véu</option>
             <option value="Monster Lab Idle">Monster Lab Idle</option>
             <option value="Wolf Target Studios">Wolf Target Studios (geral)</option>
@@ -513,7 +519,7 @@ textarea{min-height:132px;resize:vertical}.check{display:flex;gap:12px;align-ite
           <textarea id="o-msg" required placeholder="Conte o que você achou, o que mudaria ou qual problema encontrou. Se for bug, diga a fase e o aparelho, se souber."></textarea></div>
       </div>
       <div class="form-actions">
-        <button class="btn primary" type="submit">Enviar opinião por e-mail</button>
+        <button class="btn primary" type="submit">Enviar feedback por e-mail</button>
         <button class="btn" type="button" id="copy-opinion">Copiar opinião</button>
         <a class="btn" href="https://www.instagram.com/wolftargetstudios/" target="_blank" rel="noopener">Opinar no Instagram</a>
       </div>
@@ -765,6 +771,10 @@ els.forEach(function(e){io.observe(e)})})();
   }
   document.getElementById('opinion-form').addEventListener('submit',function(e){e.preventDefault();if(validOpinion())mail('Opinião sobre '+val('o-jogo'),opinionText())});
   document.getElementById('copy-opinion').addEventListener('click',function(){if(validOpinion())copy(opinionText(),'opinion-status')});
+  document.querySelectorAll('[data-feedback]').forEach(function(a){a.addEventListener('click',function(){document.getElementById('o-jogo').value=a.getAttribute('data-feedback')})});
+  var fbParam=new URLSearchParams(location.search).get('feedback');
+  if(fbParam==='ultima-linha')document.getElementById('o-jogo').value='ÚLTIMA LINHA';
+  if(fbParam==='merge')document.getElementById('o-jogo').value='MERGE PHYSICS';
 
 
   function teamText(){
@@ -1162,5 +1172,6 @@ v.addEventListener('play',function(){if(v.dataset.loaded||loading)return;loading
   });
 })();
 </script>
+<a class="feedback-fab" href="#opiniao" aria-label="Dar feedback dos jogos">💬 Feedback</a>
 </body>
 </html>

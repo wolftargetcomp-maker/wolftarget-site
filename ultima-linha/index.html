@@ -321,6 +321,23 @@ h1{font-size:16px}
 #pixCopyBtn{width:100%;min-height:54px;font-size:17px;background:linear-gradient(180deg,#2fae5f,#177245);border-color:#7ee2a3;color:#fff}
 #pixStatus{min-height:20px;color:#8ff0ae;font-weight:900}
 @container (max-height:560px){.pixStrip{margin-top:7px;padding:5px 8px;font-size:10.5px}.pixStrip button{min-height:30px}}
+/* v22: caixinha de feedback (apresentação + menu, fora do combate) */
+.fbStrip{margin-top:9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:linear-gradient(160deg,rgba(44,32,12,.9),rgba(14,10,4,.9));border:1px solid rgba(255,196,64,.5);border-radius:13px;padding:7px 10px;font-size:11.5px;color:#ffe9b8}
+.fbStrip b{color:#fff}
+.fbStrip button{min-height:34px;padding:5px 12px;background:linear-gradient(180deg,#e8a91c,#9a6408);border-color:#ffd166;color:#fff}
+#fbModal{z-index:31}
+#fbModal .box{border-color:rgba(255,196,64,.55);max-height:92%;overflow-y:auto;text-align:left}
+#fbModal h2{margin:2px 0 6px;font-size:25px;font-style:italic;text-align:center}
+#fbModal p{color:#c7d5e2;line-height:1.5;font-size:14px}
+#fbModal label{display:block;font-size:12px;font-weight:900;letter-spacing:.06em;color:#ffd166;margin:12px 0 5px}
+#fbModal select,#fbModal input,#fbModal textarea{width:100%;box-sizing:border-box;background:#0a1119;border:1px solid #33475e;border-radius:10px;color:#fff;padding:11px;font-size:15px;font-family:inherit}
+#fbModal textarea{min-height:96px;resize:vertical}
+.fbStars{display:flex;gap:6px}
+.fbStars button{flex:1;min-height:44px;font-size:18px;background:#0a1119;border:1px solid #33475e;color:#8fa6bb}
+.fbStars button.on{background:linear-gradient(180deg,#e8a91c,#9a6408);border-color:#ffd166;color:#fff}
+#fbSendBtn{width:100%;min-height:54px;font-size:16px;margin-top:14px;background:linear-gradient(180deg,#e8a91c,#9a6408);border-color:#ffd166;color:#fff}
+#fbStatus{min-height:20px;color:#ffd166;font-weight:900;text-align:center}
+@container (max-height:560px){.fbStrip{margin-top:7px;padding:5px 8px;font-size:10.5px}.fbStrip button{min-height:30px}}
 </style>
 </head>
 <body>
@@ -358,6 +375,7 @@ h1{font-size:16px}
   </div>
   <p id="howText" style="display:none">1) Toque num soldado no dock. 2) Arraste no mapa — o fantasma fica acima do dedo — e solte para posicionar. 3) Barricada, arame e mina só na rua. 4) Toque num soldado colocado para upgrades. Tocar fora nunca posiciona nem gasta: seleção segura.</p>
   <div class="pixStrip"><span>♥ <b>Apoie a Wolf Target via Pix</b> (voluntário, sem vantagem no jogo): <code>wolftargetcomp@gmail.com</code></span><button id="pixBtn" type="button">Copiar chave</button></div>
+  <div class="fbStrip"><span>💬 <b>Jogou? Conta pra gente!</b> Elogio, ideia ou bug — seu feedback melhora o jogo.</span><button id="fbBtn" type="button">Dar feedback</button></div>
   <div class="briefCredit">Criação e construção — Gabriel &amp; Mary'anna • © Wolf Target Studios</div>
  </section>
  <aside class="briefShow" aria-label="Imagens do jogo">
@@ -410,6 +428,7 @@ h1{font-size:16px}
  <h2>Posto</h2>
  <button class="gold wide" id="adBtn">▶ Caixa de suporte (anúncio opt-in)</button>
  <button class="wide" id="pixBtn2" type="button">♥ Apoiar via Pix (voluntário)</button>
+ <button class="wide" id="fbBtn2" type="button">💬 Dar feedback do jogo</button>
  <button class="wide" id="shopBtn">Loja cosmética (em breve)</button>
  <button class="wide" id="restartBtn">↻ Reiniciar defesa</button>
  <p class="hint">Wolf Target Studios • moeda se ganha jogando. Sem pay-to-win e sem continue pago: caiu, recomeça grátis. Loja é só cosmética.</p>
@@ -424,6 +443,23 @@ h1{font-size:16px}
 <p id="pixStatus" aria-live="polite"></p>
 <p style="font-size:12px">Cole a chave no app do seu banco, confira os dados do recebedor antes de confirmar e escolha o valor. Obrigado por fortalecer a alcateia! 🐺</p>
 <button id="pixCloseBtn" type="button" style="width:100%;min-height:48px">Fechar</button>
+</div></div>
+<div class="modal" id="fbModal" role="dialog" aria-label="Feedback do ÚLTIMA LINHA"><div class="box">
+<h2>💬 FEEDBACK DO <span style="color:#ffc440">JOGO</span></h2>
+<p>Conta o que achou do ÚLTIMA LINHA — elogio, ideia, dificuldade ou bug. A gente lê tudo e usa para melhorar e aperfeiçoar o jogo. 🐺</p>
+<label for="fbTipo">Tipo</label>
+<select id="fbTipo"><option>Elogio</option><option>Sugestão / ideia</option><option>Problema / bug</option><option>Dificuldade</option><option>Arte, mapa e sons</option><option>Outro</option></select>
+<label>Nota geral (opcional)</label>
+<div class="fbStars" id="fbStars" role="radiogroup" aria-label="Nota de 1 a 5"><button type="button" data-n="1">1⭐</button><button type="button" data-n="2">2⭐</button><button type="button" data-n="3">3⭐</button><button type="button" data-n="4">4⭐</button><button type="button" data-n="5">5⭐</button></div>
+<label for="fbNome">Nome ou apelido (opcional)</label>
+<input id="fbNome" autocomplete="name" placeholder="Como podemos te chamar?">
+<label for="fbMsg">Seu feedback</label>
+<textarea id="fbMsg" placeholder="O que você achou? O que mudaria? Se for bug, conta em que onda/mapa aconteceu e qual seu aparelho, se souber."></textarea>
+<button id="fbSendBtn" type="button">Enviar feedback por e-mail</button>
+<button id="fbCopyBtn" type="button" style="width:100%;min-height:48px;margin-top:8px">Copiar feedback</button>
+<p id="fbStatus" aria-live="polite"></p>
+<p style="font-size:12px">O envio abre seu aplicativo de e-mail com tudo preenchido para você revisar antes de mandar. Não envie senha, código ou dados sensíveis.</p>
+<button id="fbCloseBtn" type="button" style="width:100%;min-height:48px">Fechar</button>
 </div></div>
 <script>
 "use strict";
@@ -2107,6 +2143,28 @@ window.__ulV13={showBanner,waveThreat,openPerks,PERKS};
  const px=document.getElementById('pixCloseBtn');if(px)px.onclick=closePix;
  if(pixModal)pixModal.addEventListener('click',e=>{if(e.target===pixModal)closePix();});
  window.__ulPix={open:openPix,close:closePix,copy:copyPix,key:'wolftargetcomp@gmail.com'};
+ /* Feedback: caixinha simples, envio por e-mail com revisão */
+ const fbModal=document.getElementById('fbModal'),fbStatus=document.getElementById('fbStatus');
+ let fbNota=0;
+ function openFb(){if(fbModal){fbModal.classList.add('open');if(fbStatus)fbStatus.textContent='';}}
+ function closeFb(){if(fbModal)fbModal.classList.remove('open');}
+ function fbText(){const t=document.getElementById('fbTipo').value,n=document.getElementById('fbNome').value.trim(),m=document.getElementById('fbMsg').value.trim();
+  return ['FEEDBACK — ÚLTIMA LINHA','','Jogo: ÚLTIMA LINHA','Tipo: '+t,'Nome/apelido: '+(n||'Não informado'),'Nota: '+(fbNota?fbNota+' de 5':'Não informada'),'Onda atual: '+(window.__ulWave||'não iniciada'),'',m].join('\n');}
+ function fbValid(){if(!document.getElementById('fbMsg').value.trim()){fbStatus.textContent='Escreva seu feedback antes de enviar.';return false;}return true;}
+ const fbStars=document.getElementById('fbStars');
+ if(fbStars)fbStars.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;fbNota=+b.dataset.n;
+  fbStars.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=fbNota));});
+ const fb1=document.getElementById('fbBtn');if(fb1)fb1.onclick=e=>{e.stopPropagation();openFb();};
+ const fb2=document.getElementById('fbBtn2');if(fb2)fb2.onclick=()=>openFb();
+ const fbS=document.getElementById('fbSendBtn');if(fbS)fbS.onclick=()=>{if(!fbValid())return;
+  fbStatus.textContent='Feedback pronto. Revise o e-mail e envie — obrigado!';
+  location.href='mailto:wolftargetcomp@gmail.com?subject='+encodeURIComponent('Feedback ÚLTIMA LINHA — '+document.getElementById('fbTipo').value)+'&body='+encodeURIComponent(fbText());};
+ const fbC=document.getElementById('fbCopyBtn');if(fbC)fbC.onclick=async()=>{if(!fbValid())return;
+  try{await navigator.clipboard.writeText(fbText());fbStatus.textContent='✓ Feedback copiado! Cole no e-mail ou direct da Wolf Target.';}
+  catch(_){fbStatus.textContent='Não foi possível copiar automaticamente.';}};
+ const fbX=document.getElementById('fbCloseBtn');if(fbX)fbX.onclick=closeFb;
+ if(fbModal)fbModal.addEventListener('click',e=>{if(e.target===fbModal)closeFb();});
+ window.__ulFeedback={open:openFb,close:closeFb,text:fbText};
  window.__ulBriefScroll={sync,el:b};
 })();
 </script>
